@@ -148,7 +148,52 @@ export class TrantorVfsProvider implements vscode.FileSystemProvider {
   }
 
   private getFileExtension(type?: string): string {
-    return type?.toLowerCase() + ".json"
+    switch (type) {
+      case 'Folder':
+        return '.folder.json'
+      case 'Scene':
+        return '.scene.json'
+      case 'Model':
+        return '.model.json'
+      case 'ServiceConfig':
+        return '.serviceconfig.json'
+      case 'ServiceDefinition':
+        return '.servicedefinition.json'
+      case 'Event':
+        return '.event.json'
+      case 'Action':
+        return '.action.json'
+      case 'EventDefinition':
+        return '.eventdefinition.json'
+      case 'Trigger':
+        return '.trigger.json'
+      case 'Process':
+        return '.process.json'
+      case 'OverviewProcess':
+        return '.overviewprocess.json'
+      case 'WorkflowGroup':
+        return '.workflowgroup.json'
+      case 'Connector':
+        return '.connector.json'
+      case 'NoticeScene':
+        return '.noticescene.json'
+      case 'PrintScene':
+        return '.printscene.json'
+      case 'Permission':
+        return '.permission.json'
+      case 'ImportExportTemplate':
+        return '.importexporttemplate.json'
+      case 'DataCondition':
+        return '.datacondition.json'
+      case 'DataControlDimension':
+        return '.datacontroldimension.json'
+      case 'AIAgent':
+        return '.aiagent.json'
+      case 'KnowledgeBase':
+        return '.knowledgebase.json'
+      default:
+        return '.json'
+    }
   }
 
   // Public methods

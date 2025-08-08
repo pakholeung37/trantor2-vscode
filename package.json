@@ -68,6 +68,10 @@
         "title": "Trantor: Refresh Module"
       },
       {
+        "command": "trantor.activateIconTheme",
+        "title": "Trantor: Activate Icon Theme"
+      },
+      {
         "command": "trantor.openMetadataPreview",
         "title": "Trantor: Open Metadata Preview"
       },
@@ -98,6 +102,13 @@
           }
         ],
         "priority": "default"
+      }
+    ],
+    "#iconThemes": [
+      {
+        "id": "trantor-icons",
+        "label": "Trantor File Icons",
+        "path": "./icons/theme.json"
       }
     ]
   },

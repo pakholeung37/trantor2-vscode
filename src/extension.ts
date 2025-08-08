@@ -148,6 +148,18 @@ async function registerProvidersAndCommands(
     // Register custom editor for metadata
     context.subscriptions.push(MetadataCustomEditorProvider.register(context))
 
+    // Command to activate icon theme
+    context.subscriptions.push(
+      vscode.commands.registerCommand("trantor.activateIconTheme", async () => {
+        try {
+          await vscode.commands.executeCommand('workbench.iconTheme.select', 'trantor-icons')
+          vscode.window.showInformationMessage("Trantor icon theme activated.")
+        } catch (error) {
+          vscode.window.showErrorMessage(`Failed to activate icon theme: ${error}`)
+        }
+      }),
+    )
+
     // Optional: open a welcome doc in VFS
     const welcome = vscode.Uri.parse(`${scheme}:/README.tmeta`)
     const welcomeContent = Buffer.from(

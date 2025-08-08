@@ -1,0 +1,90 @@
+{
+  "iconDefinitions": {
+    "trantor-folder": {
+      "iconPath": "./folder.svg"
+    },
+    "trantor-scene": {
+      "iconPath": "./scene.svg"
+    },
+    "trantor-model": {
+      "iconPath": "./model.svg"
+    },
+    "trantor-serviceconfig": {
+      "iconPath": "./serviceconfig.svg"
+    },
+    "trantor-servicedefinition": {
+      "iconPath": "./servicedefinition.svg"
+    },
+    "trantor-event": {
+      "iconPath": "./event.svg"
+    },
+    "trantor-action": {
+      "iconPath": "./action.svg"
+    },
+    "trantor-eventdefinition": {
+      "iconPath": "./eventdefinition.svg"
+    },
+    "trantor-trigger": {
+      "iconPath": "./trigger.svg"
+    },
+    "trantor-process": {
+      "iconPath": "./process.svg"
+    },
+    "trantor-overviewprocess": {
+      "iconPath": "./overviewprocess.svg"
+    },
+    "trantor-workflowgroup": {
+      "iconPath": "./workflowgroup.svg"
+    },
+    "trantor-connector": {
+      "iconPath": "./connector.svg"
+    },
+    "trantor-noticescene": {
+      "iconPath": "./noticescene.svg"
+    },
+    "trantor-printscene": {
+      "iconPath": "./printscene.svg"
+    },
+    "trantor-permission": {
+      "iconPath": "./permission.svg"
+    },
+    "trantor-importexporttemplate": {
+      "iconPath": "./importexporttemplate.svg"
+    },
+    "trantor-datacondition": {
+      "iconPath": "./datacondition.svg"
+    },
+    "trantor-datacontroldimension": {
+      "iconPath": "./datacontroldimension.svg"
+    },
+    "trantor-aiagent": {
+      "iconPath": "./aiagent.svg"
+    },
+    "trantor-knowledgebase": {
+      "iconPath": "./knowledgebase.svg"
+    }
+  },
+  "fileExtensions": {
+    "folder.json": "trantor-folder",
+    "scene.json": "trantor-scene",
+    "model.json": "trantor-model",
+    "serviceconfig.json": "trantor-serviceconfig",
+    "servicedefinition.json": "trantor-servicedefinition",
+    "event.json": "trantor-event",
+    "action.json": "trantor-action",
+    "eventdefinition.json": "trantor-eventdefinition",
+    "trigger.json": "trantor-trigger",
+    "process.json": "trantor-process",
+    "overviewprocess.json": "trantor-overviewprocess",
+    "workflowgroup.json": "trantor-workflowgroup",
+    "connector.json": "trantor-connector",
+    "noticescene.json": "trantor-noticescene",
+    "printscene.json": "trantor-printscene",
+    "permission.json": "trantor-permission",
+    "importexporttemplate.json": "trantor-importexporttemplate",
+    "datacondition.json": "trantor-datacondition",
+    "datacontroldimension.json": "trantor-datacontroldimension",
+    "aiagent.json": "trantor-aiagent",
+    "knowledgebase.json": "trantor-knowledgebase"
+  }
+}
