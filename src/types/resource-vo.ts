@@ -6,10 +6,11 @@
 /* tslint:disable */
 /* eslint-disable */
 
-import type { ResourceNodeLite } from './resource-node-lite'
+import { ResourceType } from "./resource"
+import type { ResourceNodeLite } from "./resource-node-lite"
 
 export type ResourceVO = {
-  type?: string
+  type?: ResourceType
   key?: string
   name?: string
   parentPath?: string
@@ -19,7 +20,7 @@ export type ResourceVO = {
    * @deprecated
    */
   parentKey?: string
-  access?: 'Public' | 'Private'
+  access?: "Public" | "Private"
   /**
    * @deprecated
    */

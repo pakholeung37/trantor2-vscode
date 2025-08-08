@@ -10,6 +10,6 @@ export type ResourceNodeLite = {
   name?: string
   key?: string
   type?: string
-  access?: 'Public' | 'Private'
+  access?: "Public" | "Private"
   description?: string
 }

@@ -6,10 +6,12 @@
 /* tslint:disable */
 /* eslint-disable */
 
+import { ResourceSubType, ResourceType } from "./resource"
+
 export type TreeNode = {
   key?: string
-  type?: string
-  subType?: string
+  type?: ResourceType
+  subType?: ResourceSubType
   name?: string
   path?: string
   innerKey?: string
@@ -17,4 +19,5 @@ export type TreeNode = {
   innerName?: string
   isInner?: boolean
   extended?: boolean
+  children?: TreeNode[]
 }

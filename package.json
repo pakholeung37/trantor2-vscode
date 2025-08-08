@@ -66,6 +66,10 @@
       {
         "command": "trantor.reloadConfig",
         "title": "Trantor: Reload Configuration"
+      },
+      {
+        "command": "trantor.refreshDirectory",
+        "title": "Trantor: Refresh Directory"
       }
     ],
     "menus": {
@@ -96,6 +100,7 @@
   "devDependencies": {
     "@types/node": "^22.5.4",
     "@types/vscode": "^1.90.0",
+    "prettier": "^3.6.2",
     "tsup": "^8.5.0",
     "typescript": "^5.5.4",
     "vite": "^7.1.1",

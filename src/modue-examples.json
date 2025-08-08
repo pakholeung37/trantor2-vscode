@@ -1,0 +1,322 @@
+{
+  "requestId": "t-a7ec7194-a545-4be3-8171-f47d04847fa3",
+  "success": true,
+  "data": {
+    "modules": [
+      {
+        "key": "test111",
+        "name": "test111",
+        "children": [
+          {
+            "key": "test111$ungroup",
+            "type": "Folder",
+            "subType": "",
+            "name": "未分组",
+            "path": "/未分组",
+            "children": [
+              {
+                "key": "test111$9c15d269-492d-436f-a6cc-9d65270bc7de",
+                "type": "Folder",
+                "subType": "",
+                "name": "新建目录-1mTd",
+                "path": "/未分组/新建目录-1mTd",
+                "children": [
+                  {
+                    "key": "test111$18808a4a-70c2-4b94-a812-bba0958150b9",
+                    "type": "Folder",
+                    "subType": "",
+                    "name": "新建目录-i_Ya",
+                    "path": "/未分组/新建目录-1mTd/新建目录-i_Ya",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "key": "test111$model01",
+                "type": "Model",
+                "subType": "PERSIST",
+                "name": "Model01",
+                "path": "/未分组",
+                "children": [
+                  {
+                    "key": "TEST111$MODEL01:VIEW_PERMISSION",
+                    "type": "Permission",
+                    "subType": "",
+                    "name": "Model01-查看",
+                    "path": "/未分组",
+                    "children": []
+                  },
+                  {
+                    "key": "TEST111$MODEL01:PRINT_PERMISSION",
+                    "type": "Permission",
+                    "subType": "",
+                    "name": "Model01-打印",
+                    "path": "/未分组",
+                    "children": []
+                  },
+                  {
+                    "key": "TEST111$MODEL01:EXPORT_PERMISSION",
+                    "type": "Permission",
+                    "subType": "",
+                    "name": "Model01-导出",
+                    "path": "/未分组",
+                    "children": []
+                  },
+                  {
+                    "key": "TEST111$MODEL01:IMPORT_PERMISSION",
+                    "type": "Permission",
+                    "subType": "",
+                    "name": "Model01-导入",
+                    "path": "/未分组",
+                    "children": []
+                  },
+                  {
+                    "key": "TEST111$MODEL01:MODIFY_PERMISSION",
+                    "type": "Permission",
+                    "subType": "",
+                    "name": "Model01-修改",
+                    "path": "/未分组",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "key": "test111$testmodel01",
+                "type": "Model",
+                "subType": "PERSIST",
+                "name": "TestModel01",
+                "path": "/未分组",
+                "children": [
+                  {
+                    "key": "TEST111$TESTMODEL01:VIEW_PERMISSION",
+                    "type": "Permission",
+                    "subType": "",
+                    "name": "TestModel01-查看",
+                    "path": "/未分组",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "key": "test111$test_scene_004:edit_view_perm_ac_4e4b12",
+                "type": "Permission",
+                "subType": "",
+                "name": "权限(自动创建821bba) test_scene_004:edit",
+                "path": "/未分组",
+                "children": []
+              },
+              {
+                "key": "test111$test_scene_004-detailView-actions-edit_perm_ac",
+                "type": "Permission",
+                "subType": "",
+                "name": "权限(自动创建85fd3b) test_scene_004:detail:编辑",
+                "path": "/未分组",
+                "children": []
+              },
+              {
+                "key": "test111$chief_service_agent_2_service_perm_ac_717148",
+                "type": "Permission",
+                "subType": "",
+                "name": "权限(自动创建945261) chief_service_agent_2",
+                "path": "/未分组",
+                "children": []
+              },
+              {
+                "key": "test111$test_scene_005-detail-ERP_SCM$pur_pr_head_tr-approval-record_ApprovalRecordBtnUrgeServiceProps_perm_ac",
+                "type": "Permission",
+                "subType": "",
+                "name": "权限(自动创建953169) test_scene_005:detail:审批催办",
+                "path": "/未分组",
+                "children": []
+              },
+              {
+                "key": "test111$test_scene_05-editView-footer-cancel_perm_ac",
+                "type": "Permission",
+                "subType": "",
+                "name": "权限(自动创建a5876d) test_scene_05:edit:取消",
+                "path": "/未分组",
+                "children": []
+              },
+              {
+                "key": "test111$test_scene_002-detail-ERP_SCM$pur_po_head_tr-approval-record_ApprovalRecordBtnCancelServiceProps_perm_ac",
+                "type": "Permission",
+                "subType": "",
+                "name": "权限(自动创建ad8a7e) test_scene_002:detail:审批撤回",
+                "path": "/未分组",
+                "children": []
+              },
+              {
+                "key": "test111$test_scene_004-detailView-actions-copy_perm_ac",
+                "type": "Permission",
+                "subType": "",
+                "name": "权限(自动创建b58e91) test_scene_004:detail:复制",
+                "path": "/未分组",
+                "children": []
+              },
+              {
+                "key": "test111$test_scene_002-editView-footer-cancel_perm_ac",
+                "type": "Permission",
+                "subType": "",
+                "name": "权限(自动创建cff0e3) test_scene_002:edit:取消",
+                "path": "/未分组",
+                "children": []
+              },
+              {
+                "key": "test111$test_scene_002:detail_view_perm_ac_fdfe93",
+                "type": "Permission",
+                "subType": "",
+                "name": "权限(自动创建d28fc4) test_scene_002:detail",
+                "path": "/未分组",
+                "children": []
+              },
+              {
+                "key": "test111$test_scene_004-editView-action-cancel_perm_ac",
+                "type": "Permission",
+                "subType": "",
+                "name": "权限(自动创建d81530) test_scene_004:edit:取消",
+                "path": "/未分组",
+                "children": []
+              },
+              {
+                "key": "test111$test_scene_003-tree-addChildBtn_perm_ac",
+                "type": "Permission",
+                "subType": "",
+                "name": "权限(自动创建dddce8) test_scene_003:list:新建子类目",
+                "path": "/未分组",
+                "children": []
+              },
+              {
+                "key": "test111$test_scene_002-editView-footer-back-list_perm_ac",
+                "type": "Permission",
+                "subType": "",
+                "name": "权限(自动创建de847f) test_scene_002:edit:回列表",
+                "path": "/未分组",
+                "children": []
+              },
+              {
+                "key": "test111$test_scene_004-eRXhI1UxLi58IugrGdHNz_perm_ac",
+                "type": "Permission",
+                "subType": "",
+                "name": "权限(自动创建e62998) test_scene_004:detail:",
+                "path": "/未分组",
+                "children": []
+              },
+              {
+                "key": "test111$test_scene_004:list_view_perm_ac_6decc4",
+                "type": "Permission",
+                "subType": "",
+                "name": "权限(自动创建ede8ec) test_scene_004:list",
+                "path": "/未分组",
+                "children": []
+              },
+              {
+                "key": "test111$test_scene_001:edit_view_perm_ac_9bd1b6",
+                "type": "Permission",
+                "subType": "",
+                "name": "权限(自动创建f193d7) test_scene_001:edit",
+                "path": "/未分组",
+                "children": []
+              },
+              {
+                "key": "test111$test_scene_003-create-btn_perm_ac",
+                "type": "Permission",
+                "subType": "",
+                "name": "权限(自动创建f83543) test_scene_003:list:新建 ",
+                "path": "/未分组",
+                "children": []
+              },
+              {
+                "key": "test111$test_scene_004-aNT170zV0NIelvq9paHUh_ApprovalRecordBtnCancelServiceProps_perm_ac",
+                "type": "Permission",
+                "subType": "",
+                "name": "权限(自动创建facae0) test_scene_004:detail:审批撤回",
+                "path": "/未分组",
+                "children": []
+              },
+              {
+                "key": "test111$test_scene_003:detail_view_perm_ac_9ec950",
+                "type": "Permission",
+                "subType": "",
+                "name": "权限(自动创建fd1304) test_scene_003:detail",
+                "path": "/未分组",
+                "children": []
+              },
+              {
+                "key": "test111$test_scene_003:list_view_perm_ac_f0a952",
+                "type": "Permission",
+                "subType": "",
+                "name": "权限(自动创建ff6484) test_scene_003:list",
+                "path": "/未分组",
+                "children": []
+              },
+              {
+                "key": "test111$test_scene_05_copy:list_perm_ac_z_2_0_0_0",
+                "type": "Permission",
+                "subType": "",
+                "name": "新建",
+                "path": "/未分组",
+                "children": []
+              },
+              {
+                "key": "test111$test_scene_001",
+                "type": "Scene",
+                "subType": "PC",
+                "name": "test_scene_001",
+                "path": "/未分组",
+                "children": []
+              },
+              {
+                "key": "test111$test_scene_002",
+                "type": "Scene",
+                "subType": "PC",
+                "name": "test_scene_002",
+                "path": "/未分组",
+                "children": []
+              },
+              {
+                "key": "test111$test_scene_003",
+                "type": "Scene",
+                "subType": "PC",
+                "name": "test_scene_003",
+                "path": "/未分组",
+                "children": []
+              },
+              {
+                "key": "test111$test_scene_004",
+                "type": "Scene",
+                "subType": "PC",
+                "name": "test_scene_004",
+                "path": "/未分组",
+                "children": []
+              },
+              {
+                "key": "test111$test_scene_05",
+                "type": "Scene",
+                "subType": "PC",
+                "name": "test_scene_05",
+                "path": "/未分组",
+                "children": []
+              },
+              {
+                "key": "test111$chief_service_agent_2",
+                "type": "ServiceDefinition",
+                "subType": "PROGRAMMABLE",
+                "name": "chief_service_agent_2",
+                "path": "/未分组",
+                "children": []
+              },
+              {
+                "key": "test111$chief_service_agent_2_copy",
+                "type": "ServiceDefinition",
+                "subType": "PROGRAMMABLE",
+                "name": "chief_service_agent_2_copy",
+                "path": "/未分组",
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,4 +1,4 @@
-import { ResourceVO } from "../types"
+import { ResourceVO, TempTree } from "../types"
 import { ConfigService } from "./config-service"
 import { Request } from "./request"
 
@@ -24,7 +24,7 @@ export class ResourceService {
   }
 
   getResourceFolders() {
-    return this.request.get("/api/trantor/console/resource-node/tree", {
+    return this.request.get<TempTree>("/api/trantor/console/resource-node/tree", {
       body: {
         teamId: this.configService.getConfig()?.teamId,
       },

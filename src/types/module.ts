@@ -6,7 +6,7 @@
 /* tslint:disable */
 /* eslint-disable */
 
-import type { TreeNode } from './tree-node'
+import type { TreeNode } from "./tree-node"
 
 export type Module = {
   key?: string

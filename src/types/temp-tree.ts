@@ -6,7 +6,7 @@
 /* tslint:disable */
 /* eslint-disable */
 
-import type { Module } from './module'
+import type { Module } from "./module"
 
 export type TempTree = {
   modules?: Array<Module>
