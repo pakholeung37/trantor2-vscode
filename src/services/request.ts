@@ -6,9 +6,10 @@ export interface RequestConfig {
 }
 
 export interface RequestOptions {
-  method?: "GET" | "POST" | "PUT" | "DELETE" | "PATCH"
+  method?: "GET" | "POST" | "PUT" | "DELETE" | "PATCH" | "HEAD"
   headers?: Record<string, string>
   body?: any
+  query?: Record<string, any>
   timeout?: number
 }
 
@@ -34,28 +35,59 @@ export class Request {
   }
 
   async request<T = any>(url: string, options: RequestOptions = {}): Promise<T> {
-    const fullUrl = this.config.baseURL ? `${this.config.baseURL}${url}` : url
+    let fullUrl = this.config.baseURL ? `${this.config.baseURL}${url}` : url
+
+    // Add query parameters if provided
+    if (options.query) {
+      const queryParams = new URLSearchParams()
+      Object.entries(options.query).forEach(([key, value]) => {
+        if (value !== undefined && value !== null) {
+          queryParams.append(key, String(value))
+        }
+      })
+      if (queryParams.toString()) {
+        fullUrl += (fullUrl.includes("?") ? "&" : "?") + queryParams.toString()
+      }
+    }
+
     const headers = { ...this.config.headers, ...options.headers }
     const timeout = options.timeout || this.config.timeout
+
+    // Don't include body for GET/HEAD requests
+    const method = options.method || "GET"
+    const requestBody = method === "GET" || method === "HEAD" ? undefined : options.body
 
     const controller = new AbortController()
     const timeoutId = setTimeout(() => controller.abort(), timeout)
 
+    console.log(`[Request] ${method} ${fullUrl}`, {
+      headers: headers,
+      body: requestBody,
+    })
+
     try {
-      const response = await fetch(fullUrl, {
-        method: options.method || "GET",
+      const fetchOptions: RequestInit = {
+        method,
         headers,
-        body: options.body ?? undefined,
         signal: controller.signal,
-      })
+      }
+
+      if (requestBody !== undefined) {
+        fetchOptions.body = JSON.stringify(requestBody)
+      }
+
+      const response = await fetch(fullUrl, fetchOptions)
 
       clearTimeout(timeoutId)
 
       if (!response.ok) {
+        const errorText = await response.text()
+        console.error(`[Error Response] ${errorText}`)
         throw new Error(`HTTP ${response.status}: ${response.statusText}`)
       }
 
-      return (await response.json()) as T
+      const result = await response.json()
+      return result as T
     } catch (error) {
       clearTimeout(timeoutId)
       if (error instanceof Error && error.name === "AbortError") {

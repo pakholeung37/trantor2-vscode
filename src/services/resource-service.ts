@@ -1,4 +1,5 @@
 import { ResourceVO, TempTree } from "../types"
+import { ModuleMeta } from "../types/module-meta"
 import { ConfigService } from "./config-service"
 import { Request } from "./request"
 
@@ -19,17 +20,23 @@ export class ResourceService {
         cookie: `${config.cookieName}=${config.cookieValue}`,
         "Trantor2-Team": config.teamId + "",
         "Trantor2-TrantorTeamDTO": config.teamId + "",
-        "Trantor2-App": "test111",
       },
     })
   }
 
-  getResourceFolders() {
-    const teamId = this.configService.getConfig()?.teamId
+  getModuleFolders() {
     return this.request.get<{
+      requestId: string
       success: boolean
       data: TempTree
-    }>(`/api/trantor/console/resource-node/tree?teamId=${teamId}`)
+    }>("/api/trantor/console/resource-node/tree", {
+      query: {
+        teamId: this.configService.getConfig()?.teamId,
+      },
+      headers: {
+        "Trantor2-App": "test111",
+      },
+    })
   }
 
   getResourceByKey = ({
@@ -40,5 +47,16 @@ export class ResourceService {
     key: string
   }): Promise<{ success: boolean; data: ResourceVO }> => {
     return this.request.get(`/api/trantor/console/resource-node/${metaType}/${key}`)
+  }
+
+  getModules({ type = "Module" }: { type?: "Module" | "Portal" }) {
+    return this.request.get<{ success: boolean; data: ModuleMeta[] }>(
+      `/api/trantor/console/module/query`,
+      {
+        query: {
+          type,
+        },
+      },
+    )
   }
 }

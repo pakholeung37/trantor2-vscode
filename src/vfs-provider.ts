@@ -58,7 +58,7 @@ export class TrantorVfsProvider implements vscode.FileSystemProvider {
     if (this.initialized) return
 
     try {
-      const response = await this.resourceService.getResourceFolders()
+      const response = await this.resourceService.getModuleFolders()
       if (response.success && response.data?.modules) {
         this.populateFromModules(response.data.modules)
       }
