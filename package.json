@@ -64,6 +64,10 @@
         "title": "Trantor: Refresh Virtual Filesystem"
       },
       {
+        "command": "trantor.refreshModule",
+        "title": "Trantor: Refresh Module"
+      },
+      {
         "command": "trantor.openMetadataPreview",
         "title": "Trantor: Open Metadata Preview"
       },

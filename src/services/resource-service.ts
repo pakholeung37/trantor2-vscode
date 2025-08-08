@@ -24,7 +24,7 @@ export class ResourceService {
     })
   }
 
-  getModuleFolders() {
+  getModuleFolders({ module }: { module: string }) {
     return this.request.get<{
       requestId: string
       success: boolean
@@ -34,7 +34,7 @@ export class ResourceService {
         teamId: this.configService.getConfig()?.teamId,
       },
       headers: {
-        "Trantor2-App": "test111",
+        "Trantor2-App": module,
       },
     })
   }

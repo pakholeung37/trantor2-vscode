@@ -1,6 +1,7 @@
 import * as vscode from "vscode"
 import { ResourceService } from "./services/resource-service"
 import { TreeNode, Module } from "./types"
+import { ModuleMeta } from "./types/module-meta"
 
 interface Entry {
   type: vscode.FileType.File | vscode.FileType.Directory
@@ -10,7 +11,10 @@ interface Entry {
   data?: Uint8Array
   children?: Map<string, Entry>
   treeNode?: TreeNode
+  moduleMeta?: ModuleMeta
   isVirtual?: boolean
+  isLazyLoaded?: boolean
+  isLoading?: boolean
 }
 
 export class TrantorVfsProvider implements vscode.FileSystemProvider {
@@ -30,7 +34,11 @@ export class TrantorVfsProvider implements vscode.FileSystemProvider {
   private now() {
     return Date.now()
   }
-  private file(data: Uint8Array = new Uint8Array(), treeNode?: TreeNode): Entry {
+  private file(
+    data: Uint8Array = new Uint8Array(),
+    treeNode?: TreeNode,
+    moduleMeta?: ModuleMeta,
+  ): Entry {
     return {
       type: vscode.FileType.File,
       ctime: this.now(),
@@ -38,10 +46,13 @@ export class TrantorVfsProvider implements vscode.FileSystemProvider {
       size: data.byteLength,
       data,
       ...(treeNode && { treeNode }),
+      ...(moduleMeta && { moduleMeta }),
       isVirtual: !!treeNode,
+      isLazyLoaded: false,
+      isLoading: false,
     }
   }
-  private directory(treeNode?: TreeNode): Entry {
+  private directory(treeNode?: TreeNode, moduleMeta?: ModuleMeta): Entry {
     return {
       type: vscode.FileType.Directory,
       ctime: this.now(),
@@ -49,7 +60,10 @@ export class TrantorVfsProvider implements vscode.FileSystemProvider {
       size: 0,
       children: new Map(),
       ...(treeNode && { treeNode }),
+      ...(moduleMeta && { moduleMeta }),
       isVirtual: !!treeNode,
+      isLazyLoaded: !!moduleMeta && !treeNode, // Module directories are lazy loaded
+      isLoading: false,
     }
   }
 
@@ -58,9 +72,10 @@ export class TrantorVfsProvider implements vscode.FileSystemProvider {
     if (this.initialized) return
 
     try {
-      const response = await this.resourceService.getModuleFolders()
-      if (response.success && response.data?.modules) {
-        this.populateFromModules(response.data.modules)
+      // First, load all available modules
+      const modulesResponse = await this.resourceService.getModules({ type: "Module" })
+      if (modulesResponse.success && modulesResponse.data) {
+        this.populateModules(modulesResponse.data)
       }
       this.initialized = true
     } catch (error) {
@@ -68,11 +83,41 @@ export class TrantorVfsProvider implements vscode.FileSystemProvider {
     }
   }
 
-  private populateFromModules(modules: Module[]) {
+  private populateModules(modules: ModuleMeta[]) {
+    for (const module of modules) {
+      if (module.key && module.name) {
+        const moduleEntry = this.directory(undefined, module)
+        this.root.children!.set(module.name, moduleEntry)
+      }
+    }
+  }
+
+  // Lazy load module content when accessed
+  private async loadModuleContent(entry: Entry, moduleMeta: ModuleMeta) {
+    if (entry.isLoading || !entry.isLazyLoaded || !moduleMeta.key) {
+      return
+    }
+
+    entry.isLoading = true
+
+    try {
+      const response = await this.resourceService.getModuleFolders({ module: moduleMeta.key })
+      if (response.success && response.data?.modules) {
+        entry.children!.clear()
+        this.populateFromModules(response.data.modules, entry)
+        entry.isLazyLoaded = false
+      }
+    } catch (error) {
+      console.error(`Failed to load module content for ${moduleMeta.name}:`, error)
+    } finally {
+      entry.isLoading = false
+    }
+  }
+  private populateFromModules(modules: Module[], parent: Entry = this.root) {
     for (const module of modules) {
       if (module.key && module.name && module.children) {
         const moduleEntry = this.directory()
-        this.root.children!.set(module.name, moduleEntry)
+        parent.children!.set(module.name, moduleEntry)
         this.populateFromTreeNodes(module.children, moduleEntry)
       }
     }
@@ -103,24 +148,7 @@ export class TrantorVfsProvider implements vscode.FileSystemProvider {
   }
 
   private getFileExtension(type?: string): string {
-    switch (type) {
-      case "Scene":
-        return ".scene.json"
-      case "Model":
-        return ".model.json"
-      case "ServiceDefinition":
-        return ".service.json"
-      case "Permission":
-        return ".permission.json"
-      case "Event":
-        return ".event.json"
-      case "Action":
-        return ".action.json"
-      case "Process":
-        return ".process.json"
-      default:
-        return ".json"
-    }
+    return type?.toLowerCase() + ".json"
   }
 
   // Public methods
@@ -131,6 +159,23 @@ export class TrantorVfsProvider implements vscode.FileSystemProvider {
     this._onDidChangeFile.fire([
       { type: vscode.FileChangeType.Changed, uri: vscode.Uri.parse("trantor:/") },
     ])
+  }
+
+  // Refresh a specific module
+  async refreshModule(moduleName: string) {
+    const moduleEntry = this.root.children!.get(moduleName)
+    if (moduleEntry && moduleEntry.moduleMeta) {
+      moduleEntry.isLazyLoaded = true
+      moduleEntry.children!.clear()
+      await this.loadModuleContent(moduleEntry, moduleEntry.moduleMeta)
+      const moduleUri = vscode.Uri.parse(`trantor:/${moduleName}`)
+      this._onDidChangeFile.fire([{ type: vscode.FileChangeType.Changed, uri: moduleUri }])
+    }
+  }
+
+  // Get list of available modules
+  getModuleNames(): string[] {
+    return Array.from(this.root.children?.keys() || [])
   }
 
   // Public helper to seed content
@@ -184,6 +229,12 @@ export class TrantorVfsProvider implements vscode.FileSystemProvider {
     await this.initializeVFS()
     const e = this.lookup(uri)
     if (e.type !== vscode.FileType.Directory) throw vscode.FileSystemError.FileNotADirectory(uri)
+
+    // Check if this is a lazy-loaded module directory
+    if (e.isLazyLoaded && e.moduleMeta) {
+      await this.loadModuleContent(e, e.moduleMeta)
+    }
+
     return Array.from(e.children!.entries()).map(([name, child]) => [name, child.type])
   }
 
@@ -219,11 +270,13 @@ export class TrantorVfsProvider implements vscode.FileSystemProvider {
     }
 
     try {
-      const { data: resource } = await this.resourceService.getResourceByKey({
+      const response = await this.resourceService.getResourceByKey({
         metaType: treeNode.type,
         key: treeNode.key,
       })
 
+      // Handle the new response format with success and data fields
+      const resource = response.success ? response.data : response
       const content = JSON.stringify(resource, null, 2)
       return new TextEncoder().encode(content)
     } catch (error) {

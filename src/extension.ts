@@ -97,6 +97,38 @@ async function registerProvidersAndCommands(
       }),
     )
 
+    // Command to refresh a specific module
+    context.subscriptions.push(
+      vscode.commands.registerCommand("trantor.refreshModule", async (uri?: vscode.Uri) => {
+        try {
+          let moduleName: string | undefined
+          
+          if (uri && uri.scheme === scheme) {
+            // Extract module name from URI path
+            const pathParts = uri.path.split('/').filter(Boolean)
+            moduleName = pathParts[0]
+          } else {
+            // Show quick pick to select module
+            const moduleNames = vfs.getModuleNames()
+            if (moduleNames.length === 0) {
+              vscode.window.showWarningMessage("No modules found to refresh.")
+              return
+            }
+            moduleName = await vscode.window.showQuickPick(moduleNames, {
+              placeHolder: "Select a module to refresh"
+            })
+          }
+
+          if (moduleName) {
+            await vfs.refreshModule(moduleName)
+            vscode.window.showInformationMessage(`Module "${moduleName}" refreshed.`)
+          }
+        } catch (error) {
+          vscode.window.showErrorMessage(`Failed to refresh module: ${error}`)
+        }
+      }),
+    )
+
     // Command: open current document using metadata viewer
     context.subscriptions.push(
       vscode.commands.registerCommand("trantor.openMetadataPreview", async () => {
