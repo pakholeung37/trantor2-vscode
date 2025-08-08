@@ -1,6 +1,6 @@
 import * as vscode from "vscode"
-import { TrantorVfsProvider } from "./vfsProvider"
-import { MetadataCustomEditorProvider } from "./metadataEditor"
+import { TrantorVfsProvider } from "./vfs-provider"
+import { MetadataCustomEditorProvider } from "./metadata-editor"
 import { ConfigService } from "./services/config-service"
 
 export function activate(context: vscode.ExtensionContext) {

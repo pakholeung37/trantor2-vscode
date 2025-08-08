@@ -1,7 +1,7 @@
 import * as vscode from "vscode"
 import * as fs from "fs"
 import * as path from "path"
-import { AppConfig, ConfigValidationResult } from "../types/config"
+import { AppConfig, ConfigValidationResult } from "../types"
 
 /**
  * 配置服务，用于管理应用配置

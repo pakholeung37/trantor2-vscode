@@ -1,3 +1,4 @@
+import { ResourceVO } from "../types"
 import { ConfigService } from "./config-service"
 import { Request } from "./request"
 
@@ -28,5 +29,15 @@ export class ResourceService {
         teamId: this.configService.getConfig()?.teamId,
       },
     })
+  }
+
+  getResourceByKey = ({
+    metaType,
+    key,
+  }: {
+    metaType: string
+    key: string
+  }): Promise<ResourceVO> => {
+    return this.request.get(`/api/trantor/console/resource-node/${metaType}/${key}`)
   }
 }
