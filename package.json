@@ -60,16 +60,16 @@
         "title": "Trantor: Mount Virtual Workspace"
       },
       {
+        "command": "trantor.refreshVFS",
+        "title": "Trantor: Refresh Virtual Filesystem"
+      },
+      {
         "command": "trantor.openMetadataPreview",
         "title": "Trantor: Open Metadata Preview"
       },
       {
         "command": "trantor.reloadConfig",
         "title": "Trantor: Reload Configuration"
-      },
-      {
-        "command": "trantor.refreshDirectory",
-        "title": "Trantor: Refresh Directory"
       }
     ],
     "menus": {

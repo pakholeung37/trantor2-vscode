@@ -19,16 +19,17 @@ export class ResourceService {
         cookie: `${config.cookieName}=${config.cookieValue}`,
         "Trantor2-Team": config.teamId + "",
         "Trantor2-TrantorTeamDTO": config.teamId + "",
+        "Trantor2-App": "test111",
       },
     })
   }
 
   getResourceFolders() {
-    return this.request.get<TempTree>("/api/trantor/console/resource-node/tree", {
-      body: {
-        teamId: this.configService.getConfig()?.teamId,
-      },
-    })
+    const teamId = this.configService.getConfig()?.teamId
+    return this.request.get<{
+      success: boolean
+      data: TempTree
+    }>(`/api/trantor/console/resource-node/tree?teamId=${teamId}`)
   }
 
   getResourceByKey = ({
@@ -37,7 +38,7 @@ export class ResourceService {
   }: {
     metaType: string
     key: string
-  }): Promise<ResourceVO> => {
+  }): Promise<{ success: boolean; data: ResourceVO }> => {
     return this.request.get(`/api/trantor/console/resource-node/${metaType}/${key}`)
   }
 }

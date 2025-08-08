@@ -1,4 +1,6 @@
 import * as vscode from "vscode"
+import { ResourceService } from "./services/resource-service"
+import { TreeNode, Module } from "./types"
 
 interface Entry {
   type: vscode.FileType.File | vscode.FileType.Directory
@@ -7,6 +9,8 @@ interface Entry {
   size: number
   data?: Uint8Array
   children?: Map<string, Entry>
+  treeNode?: TreeNode
+  isVirtual?: boolean
 }
 
 export class TrantorVfsProvider implements vscode.FileSystemProvider {
@@ -14,32 +18,119 @@ export class TrantorVfsProvider implements vscode.FileSystemProvider {
   private readonly _onDidChangeFile: vscode.EventEmitter<vscode.FileChangeEvent[]> =
     new vscode.EventEmitter()
   readonly onDidChangeFile: vscode.Event<vscode.FileChangeEvent[]> = this._onDidChangeFile.event
+  private resourceService: ResourceService
+  private initialized = false
 
   constructor() {
     this.root = this.directory()
+    this.resourceService = new ResourceService()
   }
 
   // Helpers
   private now() {
     return Date.now()
   }
-  private file(data: Uint8Array = new Uint8Array()): Entry {
+  private file(data: Uint8Array = new Uint8Array(), treeNode?: TreeNode): Entry {
     return {
       type: vscode.FileType.File,
       ctime: this.now(),
       mtime: this.now(),
       size: data.byteLength,
       data,
+      ...(treeNode && { treeNode }),
+      isVirtual: !!treeNode,
     }
   }
-  private directory(): Entry {
+  private directory(treeNode?: TreeNode): Entry {
     return {
       type: vscode.FileType.Directory,
       ctime: this.now(),
       mtime: this.now(),
       size: 0,
       children: new Map(),
+      ...(treeNode && { treeNode }),
+      isVirtual: !!treeNode,
     }
+  }
+
+  // Initialize virtual file system from resource service
+  private async initializeVFS() {
+    if (this.initialized) return
+
+    try {
+      const response = await this.resourceService.getResourceFolders()
+      if (response.success && response.data?.modules) {
+        this.populateFromModules(response.data.modules)
+      }
+      this.initialized = true
+    } catch (error) {
+      console.error("Failed to initialize VFS:", error)
+    }
+  }
+
+  private populateFromModules(modules: Module[]) {
+    for (const module of modules) {
+      if (module.key && module.name && module.children) {
+        const moduleEntry = this.directory()
+        this.root.children!.set(module.name, moduleEntry)
+        this.populateFromTreeNodes(module.children, moduleEntry)
+      }
+    }
+  }
+
+  private populateFromTreeNodes(nodes: TreeNode[], parent: Entry) {
+    for (const node of nodes) {
+      if (!node.name) continue
+
+      if (node.type === "Folder") {
+        const folderEntry = this.directory(node)
+        parent.children!.set(node.name, folderEntry)
+        if (node.children) {
+          this.populateFromTreeNodes(node.children, folderEntry)
+        }
+      } else {
+        // Create file for non-folder resources
+        const fileEntry = this.file(new Uint8Array(), node)
+        const fileName = this.getResourceFileName(node)
+        parent.children!.set(fileName, fileEntry)
+      }
+    }
+  }
+
+  private getResourceFileName(node: TreeNode): string {
+    const extension = this.getFileExtension(node.type)
+    return `${node.name}${extension}`
+  }
+
+  private getFileExtension(type?: string): string {
+    switch (type) {
+      case "Scene":
+        return ".scene.json"
+      case "Model":
+        return ".model.json"
+      case "ServiceDefinition":
+        return ".service.json"
+      case "Permission":
+        return ".permission.json"
+      case "Event":
+        return ".event.json"
+      case "Action":
+        return ".action.json"
+      case "Process":
+        return ".process.json"
+      default:
+        return ".json"
+    }
+  }
+
+  // Public methods
+  async refresh() {
+    this.initialized = false
+    this.root.children!.clear()
+    await this.initializeVFS()
+    this._onDidChangeFile.fire([
+      { type: vscode.FileChangeType.Changed, uri: vscode.Uri.parse("trantor:/") },
+    ])
   }
 
   // Public helper to seed content
@@ -83,12 +174,14 @@ export class TrantorVfsProvider implements vscode.FileSystemProvider {
   }
 
   // FS Provider API
-  stat(uri: vscode.Uri): vscode.FileStat {
+  async stat(uri: vscode.Uri): Promise<vscode.FileStat> {
+    await this.initializeVFS()
     const e = this.lookup(uri)
     return { type: e.type, ctime: e.ctime, mtime: e.mtime, size: e.size }
   }
 
-  readDirectory(uri: vscode.Uri): [string, vscode.FileType][] {
+  async readDirectory(uri: vscode.Uri): Promise<[string, vscode.FileType][]> {
+    await this.initializeVFS()
     const e = this.lookup(uri)
     if (e.type !== vscode.FileType.Directory) throw vscode.FileSystemError.FileNotADirectory(uri)
     return Array.from(e.children!.entries()).map(([name, child]) => [name, child.type])
@@ -101,10 +194,42 @@ export class TrantorVfsProvider implements vscode.FileSystemProvider {
     this._onDidChangeFile.fire([{ type: vscode.FileChangeType.Created, uri }])
   }
 
-  readFile(uri: vscode.Uri): Uint8Array {
+  async readFile(uri: vscode.Uri): Promise<Uint8Array> {
+    await this.initializeVFS()
     const e = this.lookup(uri)
     if (e.type !== vscode.FileType.File) throw vscode.FileSystemError.FileIsADirectory(uri)
+
+    // If it's a virtual file (has treeNode), fetch the actual content
+    if (e.isVirtual && e.treeNode) {
+      try {
+        const content = await this.loadResourceContent(e.treeNode)
+        return content
+      } catch (error) {
+        console.error("Failed to load resource content:", error)
+        return e.data ?? new Uint8Array()
+      }
+    }
+
     return e.data ?? new Uint8Array()
+  }
+
+  private async loadResourceContent(treeNode: TreeNode): Promise<Uint8Array> {
+    if (!treeNode.key || !treeNode.type) {
+      return new Uint8Array()
+    }
+
+    try {
+      const { data: resource } = await this.resourceService.getResourceByKey({
+        metaType: treeNode.type,
+        key: treeNode.key,
+      })
+
+      const content = JSON.stringify(resource, null, 2)
+      return new TextEncoder().encode(content)
+    } catch (error) {
+      console.error("Failed to fetch resource:", error)
+      return new Uint8Array()
+    }
   }
 
   writeFile(
@@ -122,6 +247,12 @@ export class TrantorVfsProvider implements vscode.FileSystemProvider {
     }
     if (existing.type !== vscode.FileType.File) throw vscode.FileSystemError.FileIsADirectory(uri)
     if (!opts.overwrite) throw vscode.FileSystemError.FileExists(uri)
+
+    // If it's a virtual file, prevent editing for now
+    if (existing.isVirtual) {
+      throw vscode.FileSystemError.NoPermissions(uri)
+    }
+
     existing.data = content
     existing.mtime = this.now()
     existing.size = content.byteLength

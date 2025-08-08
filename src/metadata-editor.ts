@@ -18,7 +18,7 @@ export class MetadataCustomEditorProvider implements vscode.CustomReadonlyEditor
 
   async openCustomDocument(
     uri: vscode.Uri,
-    _openContext: { backupId?: string },
+    _openContext: vscode.CustomDocumentOpenContext,
     _token: vscode.CancellationToken,
   ): Promise<vscode.CustomDocument> {
     return { uri, dispose: () => {} }
