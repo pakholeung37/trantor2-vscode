@@ -29,6 +29,7 @@
         "trantor.host": {
           "type": "string",
           "default": "https://console-test.app.terminus.io",
+          "format": "uri",
           "description": "Trantor host URL"
         },
         "trantor.cookieName": {
@@ -50,16 +51,6 @@
           "type": "number",
           "default": 54,
           "description": "Team ID"
-        },
-        "trantor.branchId": {
-          "type": "number",
-          "default": 84,
-          "description": "Branch ID"
-        },
-        "trantor.portalKey": {
-          "type": "number",
-          "default": 517787,
-          "description": "Portal Key"
         }
       }
     },

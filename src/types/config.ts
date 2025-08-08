@@ -12,10 +12,10 @@ export interface AppConfig {
   cookieDomain: string;
   /** 团队 ID */
   teamId: number;
-  /** 分支 ID */
-  branchId: number;
-  /** Portal Key */
-  portalKey: number;
+//   /** 分支 ID */
+//   branchId: number;
+//   /** Portal Key */
+//   portalKey: number;
 }
 
 /**

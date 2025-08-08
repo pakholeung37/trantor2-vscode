@@ -63,13 +63,16 @@ export function activate(context: vscode.ExtensionContext) {
   context.subscriptions.push(MetadataCustomEditorProvider.register(context))
 
   // Initialize configuration on activation
-  configService.getConfig().then(config => {
-    if (config) {
-      console.log('Trantor configuration loaded successfully')
-    }
-  }).catch(error => {
-    console.error('Failed to load Trantor configuration:', error)
-  })
+  configService
+    .getConfigAsync()
+    .then((config) => {
+      if (config) {
+        console.log("Trantor configuration loaded successfully")
+      }
+    })
+    .catch((error) => {
+      console.error("Failed to load Trantor configuration:", error)
+    })
 
   // Optional: open a welcome doc in VFS
   const welcome = vscode.Uri.parse(`${scheme}:/README.tmeta`)
